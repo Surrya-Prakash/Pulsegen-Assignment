@@ -43,22 +43,23 @@ app.use(errorHandler);
 // Connect to database
 connectDB();
 
-// Create HTTP server
-const server = createServer(app);
+// Export app for Vercel
+export default app;
 
-// Initialize Socket.io
-initializeSocket(server);
+// Only start server if not in a serverless environment
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  const server = createServer(app);
+  initializeSocket(server);
 
-// Start server
-const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📡 Socket.io initialized`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
-});
+  const PORT = process.env.PORT || 5000;
+  server.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📡 Socket.io initialized`);
+    console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
+  });
 
-// Handle unhandled promise rejections
-process.on('unhandledRejection', (err) => {
-  console.log(`❌ Error: ${err.message}`);
-  server.close(() => process.exit(1));
-});
+  process.on('unhandledRejection', (err) => {
+    console.log(`❌ Error: ${err.message}`);
+    server.close(() => process.exit(1));
+  });
+}
