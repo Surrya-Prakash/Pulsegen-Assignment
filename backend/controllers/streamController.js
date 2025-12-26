@@ -1,6 +1,5 @@
 import Video from '../models/Video.js';
 import fs from 'fs';
-import path from 'path';
 
 export const streamVideo = async (req, res) => {
   try {
